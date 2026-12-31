@@ -1,0 +1,9 @@
+{
+  "transmittal": "DEMO-TX-100",
+  "sender": "Fictional Meridian Contractor",
+  "received": "2027-01-04",
+  "items": [
+    {"reference":"DEMO-ARC-SD-100","title":"Fictional lobby floor finish plan","discipline":"ARC","kind":"Shop Drawing","revision":0,"due":"2027-01-14"},
+    {"reference":"DEMO-MEP-MS-100","title":"Fictional LED luminaire material data","discipline":"MEP","kind":"Material Submittal","revision":0,"due":"2027-01-14"}
+  ]
+}
