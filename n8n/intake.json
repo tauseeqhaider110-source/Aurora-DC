@@ -1,0 +1,60 @@
+{
+  "name": "Aurora DC - Synthetic structured intake",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/api/transmittals",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Aurora-Token",
+              "value": "REPLACE_WITH_LOCAL_SESSION_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"transmittal\": \"DEMO-TX-100\",\n  \"sender\": \"Fictional Meridian Contractor\",\n  \"received\": \"2027-01-04\",\n  \"items\": [\n    {\n      \"reference\": \"DEMO-ARC-SD-100\",\n      \"title\": \"Fictional lobby floor finish plan\",\n      \"discipline\": \"ARC\",\n      \"kind\": \"Shop Drawing\",\n      \"revision\": 0,\n      \"due\": \"2027-01-14\"\n    },\n    {\n      \"reference\": \"DEMO-MEP-MS-100\",\n      \"title\": \"Fictional LED luminaire material data\",\n      \"discipline\": \"MEP\",\n      \"kind\": \"Material Submittal\",\n      \"revision\": 0,\n      \"due\": \"2027-01-14\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "submit",
+      "name": "Register Transmittal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Register Transmittal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
